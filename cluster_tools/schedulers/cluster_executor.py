@@ -127,18 +127,6 @@ class ClusterExecutor(futures.Executor):
 
     def _completion(self, jobid, failed_early):
         """Called whenever a job finishes."""
-        with self.jobs_lock:
-            job_info = self.jobs.pop(jobid)
-            if len(job_info) == 4:
-                fut, workerid, outfile_name, should_keep_output = job_info
-            else:
-                # Backwards compatibility
-                fut, workerid = job_info
-                should_keep_output = False
-                outfile_name = self.format_outfile_name(self.cfut_dir, workerid)
-
-            if not self.jobs:
-                self.jobs_empty_cond.notify_all()
         if self.debug:
             print("job completed: {}".format(jobid), file=sys.stderr)
 
