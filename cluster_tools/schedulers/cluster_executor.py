@@ -373,7 +373,6 @@ class ClusterExecutor(futures.Executor):
         # Don't use a logger instance here, since the child process
         # probably already used a logger.
         log_callback = lambda s: sys.stdout.write(f"(jid={fut.cluster_jobid}) {s}")
-        tailer = Tail(log_path, log_callback)
         fut.add_done_callback(lambda _: tailer.cancel())
 
         # Poll until the log file exists
