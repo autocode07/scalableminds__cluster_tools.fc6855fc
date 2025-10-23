@@ -82,7 +82,7 @@ def warn_after(job, seconds):
     return outer
 
 
-class FileWaitThread(threading.Thread):
+class FileWaitThread():
     """A thread that polls the filesystem waiting for a list of files to
     be created. When a specified file is created, it invokes a callback.
     """
